@@ -7,15 +7,17 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./packages.nix
+      ./fonts.nix
     ];
-
+    system.stateVersion = "25.05";
     environment.sessionVariables = {
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
     NIXOS_OZONE_WL = "1";  # Enables Wayland for all Electron/Chromium apps
   };
   #FLAKES
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
+  
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -24,7 +26,7 @@
   programs.zsh.enable = true ;
   environment.shells = with pkgs; [zsh] ;
   users.defaultUserShell = pkgs.zsh;
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "nixchanclanker"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -61,11 +63,10 @@
   #NIRI-WALLPAPER 
   #Configure keymap in X11
   services.xserver.xkb = {
-    layout = "us";
-    variant = "";
+    layout = "us,th";
+    options = "grp:alt_shift_toggle";
   };
 
-  # Enable CUPS to print documents.
   services.printing.enable = true;
 
   # Enable sound with pipewire.
@@ -93,7 +94,6 @@
     description = "monica";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-    #  thunderbird
     ];
   };
 #fonts
@@ -118,60 +118,11 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
  environment.systemPackages = with pkgs; [
-   stow
-   killall
-   vim
-   wget
-   networkmanager
-   pavucontrol
-   pamixer
-   fastfetch
-   pkgs.niri
-   neovim
-   fuzzel
-   fish
-   foot
-   btop
-   alacritty
-   vesktop
-   #SHELL
-   zsh
-   fish
-   #code
-   vscode
-   git
-   go
-   nodejs
-   pnpm
-   gcc
-   pkg-config
-   wails
-   webkitgtk
-   gtk3
-   libappindicator
-   libnotify
-   tesseract
-   leptonica
-   imagemagick
-   gnumake
-   curl
-   jq
-   python3
-   pipx
-   pkgs.gcc
-   #for customize
-   swww
-   cava
-   eww
-   waybar
-   xwayland
-   wl-clipboard
-   dunst
-   mpvpaper
-   pywal
-   wpgtk
-   rofi
-   ];
+  foot
+  neovim
+  vim
+  git
+  ];
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
@@ -196,6 +147,5 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.05"; # Did you read the comment?
 
 }
