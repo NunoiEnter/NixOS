@@ -16,6 +16,8 @@
     ];
 
     development = with pkgs; [
+      #NixOS
+      pkgs.home-manager
       # Editors
       neovim vscode
       # Core Tools
